@@ -66,6 +66,9 @@ def _parent_blocked(pid: Int, needle: String, syscall_prefix: String) raises -> 
         var path = Python.import_module("pathlib")
         var root = "/proc/" + String(pid)
         var wchan = String(path.Path(root + "/wchan").read_text())
+        # "ep_poll" on older kernels, "do_epoll_wait" on 6.18 (ep_poll inlined).
+        if needle == "epoll" and wchan.find("ep_poll") >= 0:
+            wchan = "epoll"
         if wchan.find(needle) < 0:
             return False
         if syscall_prefix == "":
@@ -116,7 +119,7 @@ def test_poller_wait(sig: Int) raises:
     if pid == 0:
         var code = 1
         try:
-            if _wait_until_blocked(parent, "ep_poll", ""):
+            if _wait_until_blocked(parent, "epoll", ""):
                 _kill(parent, sig)
                 code = 0
         except:
