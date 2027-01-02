@@ -55,18 +55,21 @@ def _parent_blocked(pid: Int, needle: String, syscall_prefix: String) raises -> 
         var out = subprocess.check_output(
             ["ps", "-o", "state=", "-p", String(pid)], text=True
         )
-        if String(out).find("S") < 0:
+        if "S" not in String(out):
             return False
         sleep(0.03)
         out = subprocess.check_output(
             ["ps", "-o", "state=", "-p", String(pid)], text=True
         )
-        return String(out).find("S") >= 0
+        return "S" in String(out)
     else:
         var path = Python.import_module("pathlib")
         var root = "/proc/" + String(pid)
         var wchan = String(path.Path(root + "/wchan").read_text())
-        if wchan.find(needle) < 0:
+        # "ep_poll" on older kernels, "do_epoll_wait" on 6.18 (ep_poll inlined).
+        if needle == "epoll" and "ep_poll" in wchan:
+            wchan = "epoll"
+        if needle not in wchan:
             return False
         if syscall_prefix == "":
             return True
@@ -74,7 +77,7 @@ def _parent_blocked(pid: Int, needle: String, syscall_prefix: String) raises -> 
         # from the child to the parent, so a matching wchan is enough.
         try:
             var syscall = String(path.Path(root + "/syscall").read_text())
-            return syscall.find(syscall_prefix) == 0
+            return syscall.startswith(syscall_prefix)
         except:
             return True
 
@@ -116,7 +119,7 @@ def test_poller_wait(sig: Int) raises:
     if pid == 0:
         var code = 1
         try:
-            if _wait_until_blocked(parent, "ep_poll", ""):
+            if _wait_until_blocked(parent, "epoll", ""):
                 _kill(parent, sig)
                 code = 0
         except:

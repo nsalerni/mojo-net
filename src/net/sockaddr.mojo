@@ -95,12 +95,14 @@ struct SocketAddress(Copyable, Equatable, Movable, Writable):
         var out = Array[UInt8, 16](fill=0)
         if c_inet_pton(af_inet6(), host, out.unsafe_ptr()) != 1:
             raise err^
-        var tail = literal[byte = literal.rfind(":") + 1 :]
-        if "." in tail:
-            try:
-                _ = IPv4Address(tail, port)
-            except:
-                raise err^
+        var colon = literal.rfind(":")
+        if colon:
+            var tail = literal[byte = colon.value() + 1 :]
+            if "." in tail:
+                try:
+                    _ = IPv4Address(tail, port)
+                except:
+                    raise err^
         return SocketAddress(is_v6=True, addr=out^, port=port, scope_id=0)
 
     def family(self) -> Int:

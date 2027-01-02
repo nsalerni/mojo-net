@@ -1,6 +1,5 @@
 context:
   version: "0.2.9"
-  mojo_version: ">=1.0.0,<1.1.0"
 
 package:
   name: mojo-net
@@ -20,12 +19,17 @@ build:
         mojo precompile src/net -o "${PREFIX}/lib/mojo/net.mojoc"
 
 requirements:
+  # A precompiled .mojoc only loads under the exact compiler that built it.
+  # Build with whichever compiler the consumer selects (a bare name, so a
+  # pixi `build-variants` / rattler-build variant entry for `mojo-compiler`
+  # applies; otherwise the newest one is used), and pin the run requirement
+  # to exactly that compiler.
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - mojo-compiler
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - mojo-compiler
   run:
-    - mojo-compiler ${{ mojo_version }}
+    - ${{ pin_compatible('mojo-compiler', exact=True) }}
 
 tests:
   - script:
