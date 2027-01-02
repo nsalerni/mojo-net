@@ -30,7 +30,7 @@ def sock_path(tag: StringSpan) -> String:
 
 
 def cleanup(var path: String):
-    _ = external_call["unlink", c_int](path.as_c_string_slice())
+    _ = external_call["unlink", c_int](path.as_c_string_span())
 
 
 def test_echo_and_eof() raises:
@@ -219,7 +219,7 @@ def test_remove_existing_refuses_regular_file() raises:
     var path = sock_path("not-sock")
     var file = open(path, "w")
     file.write_all(String("not a socket").as_bytes())
-    file.close()
+    file^.close()
     var raised = False
     try:
         _ = UnixListener(path, remove_existing=True)
@@ -229,7 +229,7 @@ def test_remove_existing_refuses_regular_file() raises:
     assert_true(raised, "remove_existing must not unlink a regular file")
     var leftover = open(path, "r")
     var body = leftover.read()
-    leftover.close()
+    leftover^.close()
     assert_true("not a socket" in body, "regular file must still exist")
     cleanup(path^)
 

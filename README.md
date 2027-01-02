@@ -4,7 +4,7 @@
 [![CPython socket checks](https://img.shields.io/endpoint?url=https%3A%2F%2Fnsalerni.github.io%2Fmojo-net%2Fcompliance-badge.json)](https://nsalerni.github.io/mojo-net/COMPLIANCE.html)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-TCP, UDP, DNS, Unix sockets, and readiness polling for **Mojo 1.0**. Built on
+TCP, UDP, DNS, Unix sockets, and readiness polling for **Mojo 1.3**. Built on
 libc because the standard library has no socket API yet.
 
 **[Compliance report](https://nsalerni.github.io/mojo-net/COMPLIANCE.html)**

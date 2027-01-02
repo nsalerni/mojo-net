@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANNELS = ["https://conda.modular.com/max", "conda-forge"]
+RATTLER_BUILD = "rattler-build>=0.55,<1"
 
 
 def run(command: list[str]) -> None:
@@ -39,7 +40,7 @@ def main() -> None:
             "pixi",
             "exec",
             "--spec",
-            "rattler-build>=0.30,<0.31",
+            RATTLER_BUILD,
             "rattler-build",
             "test",
             "--package-file",
