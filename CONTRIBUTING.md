@@ -17,7 +17,7 @@ pixi run test
 
 - Public APIs follow the
   [Mojo docstring style](https://github.com/modular/modular/blob/main/mojo/stdlib/docs/docstring-style-guide.md).
-- This repo targets Mojo 1.0: `def` only (no `fn`), `comptime` not `alias`,
+- This repo targets Mojo 1.3: `def` only (no `fn`), `comptime` not `alias`,
   `std.`-prefixed imports, and explicit `.copy()` / `^` moves. Host names,
   paths, and other borrowed text on public constructors take `StringSpan`.
   Tests are plain executables run by `tools/run_tests.py` (`mojo test` no

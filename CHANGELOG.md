@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.3.0 - 2027-01-02
+
+- Upgrade to Mojo 1.3.0 (`as_c_string_span()`, stdlib-matching `read`/`write`
+  FFI signatures, `Optional[Int]` handling for `String.find`/`rfind`,
+  `FileHandle` move-close `^.close()`, and `ImplicitlyCopyable` benchmark
+  callable bound).
+- Constrain conda `mojo-compiler` build/host requirements to `>=1.3.0,<1.4`
+  with exact run pinning via `pin_compatible('mojo-compiler', exact=True)`.
+- Switch macOS CI runner from retired `macos-14` to `macos-15`.
+
 ## 0.2.9 - 2026-10-21
 
 - A timed `TCPStream.connect` / `connect_addr`, and a non-blocking connect
